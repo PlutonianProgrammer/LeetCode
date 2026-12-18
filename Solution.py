@@ -36,6 +36,3 @@ class Solution(object):
                 return 0
 
         return sum if nonnegative else sum * -1
-
-
-print(Solution().reverse(-2147483648))
