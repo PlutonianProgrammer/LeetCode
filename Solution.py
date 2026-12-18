@@ -1,38 +1,18 @@
 class Solution(object):
-    def reverse(self, x):
+    def singleNumber(self, nums):
         """
-        :type x: int
+        :type nums: List[int]
         :rtype: int
         """
-        if not x:
-            return 0
-        
-        MAX_VAL = 2147483647
-        MIN_VAL = 2147483648
 
-        # 'extract' sign from x:
-        nonnegative = x >= 0
-        if not nonnegative:
-            x = -1 * x
+        # initialize accumulator with first value of nums
+        accumulator = nums[0]
 
-        # put reverse of x into a list
-        digits = []
-        while x:
-            # get lowest digit from x
-            digits.append(x % 10)
+        # loop through every other value of nums
+        for i in range(1, len(nums)):
 
-            # remove lowest digit from x
-            x //= 10
+            # XOR with accumulator
+            accumulator ^= nums[i]
 
-        # add up digits and look for overflow
-        tens = 10
-        prev_sum = 0
-        sum = digits[-1]
-        for i in range(len(digits) - 2, -1, -1):
-            prev_sum += tens / 10 * digits[i + 1]
-            sum += tens * digits[i]
-            tens *= 10
-            if prev_sum > sum or (sum > MAX_VAL and nonnegative) or (sum > MIN_VAL and not nonnegative):
-                return 0
-
-        return sum if nonnegative else sum * -1
+        # returns the only number that doesn't appear twice
+        return accumulator
