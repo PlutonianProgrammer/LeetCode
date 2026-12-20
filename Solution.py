@@ -1,18 +1,17 @@
 class Solution(object):
-    def singleNumber(self, nums):
+    def isSubsequence(self, s, t):
         """
-        :type nums: List[int]
-        :rtype: int
+        :type s: str
+        :type t: str
+        :rtype: bool
         """
+        s_pointer = 0
+        t_pointer = 0
+        while s_pointer < len(s) and t_pointer < len(t):
+            if s[s_pointer] == t[t_pointer]:
+                s_pointer += 1
+                t_pointer += 1
+            else:
+                t_pointer += 1
 
-        # initialize accumulator with first value of nums
-        accumulator = nums[0]
-
-        # loop through every other value of nums
-        for i in range(1, len(nums)):
-
-            # XOR with accumulator
-            accumulator ^= nums[i]
-
-        # returns the only number that doesn't appear twice
-        return accumulator
+        return s_pointer == len(s)
